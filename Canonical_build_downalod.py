@@ -795,11 +795,6 @@ def assemble(manifest_dir, nhlos_dir, files, images):
             continue
         dst = os.path.join(part, src_name)
         place(files[src_name], dst)
-        # rawprogram0_emmc.xml replaces the nhlos' own LUN0 layout (which
-        # references efi.bin/system.img); keep that one aside, not flashed.
-        own = os.path.join(part, "rawprogram0.xml")
-        if src_name != "rawprogram0.xml" and os.path.isfile(own):
-            os.replace(own, own + ".orig")
         print(f"  {src_name} -> {os.path.relpath(dst, manifest_dir)}")
 
     # Where referenced files are looked up, in priority order.
